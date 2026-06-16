@@ -1,0 +1,173 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $gradient-bg;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  padding: $spacing-xl $page-padding $spacing-lg;
+  background: $gradient-primary;
+  color: $color-text-white;
+  
+  .title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .subtitle {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+}
+
+.notice {
+  margin: $spacing-md $page-padding;
+  padding: $spacing-md;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  
+  .icon {
+    font-size: 32rpx;
+    margin-right: $spacing-sm;
+  }
+  
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    flex: 1;
+    @include text-ellipsis;
+  }
+}
+
+.section {
+  margin: $spacing-lg $page-padding;
+  
+  &.bgWhite {
+    background: $color-bg-card;
+    border-radius: $radius-xl;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+  }
+}
+
+.quickEntry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+}
+
+.banner {
+  width: 100%;
+  height: 300rpx;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin-bottom: $spacing-md;
+  position: relative;
+  
+  .bannerImg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .bannerOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: $spacing-lg;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+    color: $color-text-white;
+    
+    .title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .desc {
+      font-size: $font-size-sm;
+      opacity: 0.9;
+    }
+  }
+}
+
+.batchCard {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-border-light;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  .date {
+    width: 120rpx;
+    text-align: center;
+    
+    .day {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+    
+    .month {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+  
+  .info {
+    flex: 1;
+    margin-left: $spacing-md;
+    
+    .name {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .meta {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+  
+  .right {
+    text-align: right;
+    
+    .count {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-xs;
+    }
+  }
+}
+
+.applyBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: $spacing-lg;
+  box-shadow: 0 8rpx 24rpx rgba(30, 136, 229, 0.3);
+  transition: all $transition-base;
+  
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}

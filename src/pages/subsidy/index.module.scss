@@ -1,0 +1,249 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 160rpx;
+}
+
+.banner {
+  height: 260rpx;
+  background: linear-gradient(135deg, #00B42A 0%, #34D399 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  position: relative;
+  overflow: hidden;
+  
+  .amount {
+    font-size: 72rpx;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-xs;
+    
+    .symbol {
+      font-size: $font-size-xl;
+      margin-right: 8rpx;
+    }
+  }
+  
+  .title {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+  
+  .decoration {
+    position: absolute;
+    font-size: 200rpx;
+    opacity: 0.1;
+    right: -20rpx;
+    top: -20rpx;
+  }
+}
+
+.tabs {
+  display: flex;
+  background: $color-bg-card;
+  margin: $spacing-md $page-padding;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  padding: 8rpx;
+}
+
+.tabItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+  
+  &.active {
+    background: $color-primary;
+    color: $color-text-white;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.section {
+  margin: $spacing-md $page-padding;
+  
+  &.bgWhite {
+    background: $color-bg-card;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-card;
+    overflow: hidden;
+  }
+}
+
+.sectionTitle {
+  padding: $spacing-lg;
+  padding-bottom: $spacing-md;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  
+  .icon {
+    margin-right: $spacing-sm;
+    font-size: 32rpx;
+  }
+}
+
+.formItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1rpx solid $color-border-light;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  .label {
+    width: 180rpx;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    flex-shrink: 0;
+  }
+  
+  .required {
+    color: $color-error;
+    margin-right: 4rpx;
+  }
+  
+  .inputWrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  
+  .input {
+    flex: 1;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    height: 64rpx;
+  }
+}
+
+.submitBtn {
+  @include button-reset;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: $button-height-lg;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -4rpx 16rpx rgba(30, 136, 229, 0.2);
+  z-index: 100;
+  
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.recordList {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.recordItem {
+  @include card-base;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .name {
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+  
+  .body {
+    padding-top: $spacing-sm;
+    border-top: 1rpx solid $color-border-light;
+  }
+  
+  .row {
+    display: flex;
+    margin-bottom: $spacing-xs;
+    font-size: $font-size-xs;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    .label {
+      color: $color-text-tertiary;
+      width: 140rpx;
+      flex-shrink: 0;
+    }
+    
+    .value {
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.noticeBox {
+  background: $color-tag-green-bg;
+  margin: $spacing-md $page-padding;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  
+  .title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-tag-green-text;
+    margin-bottom: $spacing-sm;
+    display: flex;
+    align-items: center;
+    
+    .icon {
+      margin-right: $spacing-xs;
+    }
+  }
+  
+  .text {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: 1.8;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  
+  .icon {
+    font-size: 100rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+  
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}

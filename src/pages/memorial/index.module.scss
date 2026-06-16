@@ -1,0 +1,232 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.headerBanner {
+  height: 320rpx;
+  background: $gradient-primary;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  overflow: hidden;
+  
+  .title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .subtitle {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+  
+  .decoration {
+    position: absolute;
+    font-size: 160rpx;
+    opacity: 0.1;
+    right: 40rpx;
+    bottom: 20rpx;
+  }
+}
+
+.section {
+  margin: $spacing-md $page-padding;
+  
+  &.bgWhite {
+    background: $color-bg-card;
+    border-radius: $radius-xl;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+  }
+}
+
+.quickServices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+  margin-top: -80rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.serviceCard {
+  @include card-base;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-md $spacing-sm;
+  
+  .icon {
+    font-size: 48rpx;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .title {
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    font-weight: $font-weight-medium;
+  }
+  
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.memorialList {
+  .item {
+    @include card-base;
+    padding: $spacing-md;
+    margin-bottom: $spacing-md;
+    display: flex;
+    align-items: center;
+    
+    &:active {
+      opacity: 0.9;
+    }
+  }
+  
+  .avatar {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: $radius-round;
+    background: $color-bg-gray;
+    overflow: hidden;
+    flex-shrink: 0;
+    
+    .img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  
+  .info {
+    flex: 1;
+    margin-left: $spacing-md;
+    
+    .name {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .date {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+    
+    .sea {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-top: 4rpx;
+    }
+  }
+  
+  .right {
+    text-align: right;
+    
+    .certNo {
+      font-size: $font-size-xs;
+      color: $color-primary;
+      background: $color-primary-bg;
+      padding: 4rpx 12rpx;
+      border-radius: $radius-xs;
+    }
+  }
+}
+
+.anniversaryList {
+  .item {
+    @include card-base;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-md;
+    
+    &:active {
+      opacity: 0.9;
+    }
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+    
+    .name {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+  }
+  
+  .typeTag {
+    display: inline-block;
+    padding: 4rpx 16rpx;
+    background: $color-tag-orange-bg;
+    color: $color-tag-orange-text;
+    font-size: $font-size-xs;
+    border-radius: $radius-xs;
+  }
+  
+  .desc {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.6;
+    margin-bottom: $spacing-md;
+  }
+  
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-border-light;
+    
+    .meta {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+    
+    .joinBtn {
+      @include button-reset;
+      padding: 0 $spacing-lg;
+      height: $button-height-sm;
+      background: $gradient-primary;
+      color: $color-text-white;
+      font-size: $font-size-sm;
+      border-radius: $radius-button;
+      
+      &:active {
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  
+  .icon {
+    font-size: 100rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+  
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}

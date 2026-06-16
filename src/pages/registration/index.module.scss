@@ -1,0 +1,268 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 160rpx;
+}
+
+.formSection {
+  background: $color-bg-card;
+  margin: $spacing-md $page-padding;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.sectionTitle {
+  padding: $spacing-lg;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  border-bottom: 1rpx solid $color-border-light;
+  display: flex;
+  align-items: center;
+  
+  .icon {
+    margin-right: $spacing-sm;
+    font-size: 32rpx;
+  }
+}
+
+.formItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1rpx solid $color-border-light;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  .label {
+    width: 180rpx;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    flex-shrink: 0;
+  }
+  
+  .required {
+    color: $color-error;
+    margin-right: 4rpx;
+  }
+  
+  .inputWrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  
+  .input {
+    flex: 1;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    height: 64rpx;
+  }
+  
+  .placeholder {
+    color: $color-text-disabled;
+  }
+  
+  .arrow {
+    color: $color-text-tertiary;
+    font-size: $font-size-md;
+    margin-left: $spacing-sm;
+  }
+}
+
+.genderGroup {
+  display: flex;
+  gap: $spacing-md;
+  
+  .genderItem {
+    flex: 1;
+    height: 72rpx;
+    border: 2rpx solid $color-border;
+    border-radius: $radius-button;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    transition: all $transition-base;
+    
+    &.active {
+      border-color: $color-primary;
+      background: $color-primary-bg;
+      color: $color-primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.urnList {
+  padding: $spacing-md $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.urnItem {
+  display: flex;
+  padding: $spacing-md;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-lg;
+  transition: all $transition-base;
+  
+  &.selected {
+    border-color: $color-primary;
+    background: $color-primary-bg;
+  }
+  
+  .urnImg {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: $radius-md;
+    background: $color-bg-gray;
+    flex-shrink: 0;
+  }
+  
+  .urnInfo {
+    flex: 1;
+    margin-left: $spacing-md;
+    
+    .name {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .desc {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      line-height: 1.5;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .price {
+      font-size: $font-size-sm;
+      color: $color-primary;
+      font-weight: $font-weight-medium;
+      
+      &.free {
+        color: $color-success;
+      }
+    }
+  }
+}
+
+.batchSelect {
+  background: $color-bg-gray;
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.submitBtn {
+  @include button-reset;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: $button-height-lg;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -4rpx 16rpx rgba(30, 136, 229, 0.2);
+  z-index: 100;
+  
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.noticeBox {
+  background: $color-tag-orange-bg;
+  margin: $spacing-md $page-padding;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  
+  .title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-tag-orange-text;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .text {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+}
+
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg 0;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+  
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    .num {
+      width: 48rpx;
+      height: 48rpx;
+      border-radius: $radius-round;
+      background: $color-bg-gray;
+      color: $color-text-tertiary;
+      font-size: $font-size-sm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: $spacing-xs;
+      
+      &.active {
+        background: $gradient-primary;
+        color: $color-text-white;
+      }
+      
+      &.done {
+        background: $color-success;
+        color: $color-text-white;
+      }
+    }
+    
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      
+      &.active {
+        color: $color-primary;
+        font-weight: $font-weight-medium;
+      }
+    }
+  }
+  
+  .line {
+    width: 80rpx;
+    height: 4rpx;
+    background: $color-border;
+    margin: 0 $spacing-sm;
+    margin-bottom: $spacing-lg;
+    
+    &.done {
+      background: $color-success;
+    }
+  }
+}

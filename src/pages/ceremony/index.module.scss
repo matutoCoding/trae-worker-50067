@@ -1,0 +1,238 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.banner {
+  height: 360rpx;
+  background: $gradient-primary;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  overflow: hidden;
+  
+  .title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .subtitle {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+  
+  .decoration {
+    position: absolute;
+    font-size: 200rpx;
+    opacity: 0.1;
+    right: 20rpx;
+    bottom: -20rpx;
+  }
+}
+
+.currentStep {
+  background: $color-bg-card;
+  margin: -60rpx $page-padding $spacing-md;
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  position: relative;
+  z-index: 2;
+  
+  .label {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .desc {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+  
+  .time {
+    margin-top: $spacing-md;
+    font-size: $font-size-xs;
+    color: $color-primary;
+    background: $color-primary-bg;
+    display: inline-block;
+    padding: 6rpx 16rpx;
+    border-radius: $radius-sm;
+  }
+}
+
+.timeline {
+  background: $color-bg-card;
+  margin: $spacing-md $page-padding;
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.timelineTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  align-items: center;
+  
+  .icon {
+    margin-right: $spacing-sm;
+    font-size: 32rpx;
+  }
+}
+
+.stepList {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    left: 24rpx;
+    top: 20rpx;
+    bottom: 20rpx;
+    width: 4rpx;
+    background: $color-border;
+  }
+}
+
+.stepItem {
+  display: flex;
+  padding: $spacing-md 0;
+  position: relative;
+  
+  &:first-child {
+    padding-top: 0;
+  }
+  
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.stepDot {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: $radius-round;
+  background: $color-bg-gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  z-index: 1;
+  flex-shrink: 0;
+  margin-right: $spacing-md;
+  
+  &.completed {
+    background: $color-success;
+    color: $color-text-white;
+  }
+  
+  &.current {
+    background: $gradient-primary;
+    color: $color-text-white;
+    box-shadow: 0 0 0 8rpx rgba(30, 136, 229, 0.2);
+  }
+}
+
+.stepContent {
+  flex: 1;
+  padding-bottom: $spacing-md;
+  
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.stepTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  .duration {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    font-weight: $font-weight-regular;
+  }
+  
+  &.completed {
+    color: $color-success;
+  }
+  
+  &.current {
+    color: $color-primary;
+  }
+}
+
+.stepDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  
+  &.completed {
+    color: $color-text-tertiary;
+  }
+}
+
+.noticeBox {
+  background: $color-tag-orange-bg;
+  margin: $spacing-md $page-padding;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  
+  .title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-tag-orange-text;
+    margin-bottom: $spacing-sm;
+    display: flex;
+    align-items: center;
+    
+    .icon {
+      margin-right: $spacing-xs;
+    }
+  }
+  
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.8;
+  }
+  
+  ul {
+    margin: 0;
+    padding-left: $spacing-lg;
+    
+    li {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      line-height: 1.8;
+      margin-bottom: $spacing-xs;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

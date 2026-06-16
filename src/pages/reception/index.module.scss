@@ -1,0 +1,201 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 160rpx;
+}
+
+.banner {
+  height: 280rpx;
+  background: $gradient-primary;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  position: relative;
+  overflow: hidden;
+  
+  .title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .subtitle {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+  
+  .decoration {
+    position: absolute;
+    font-size: 160rpx;
+    opacity: 0.1;
+    right: 40rpx;
+    bottom: 0;
+  }
+}
+
+.section {
+  margin: $spacing-md $page-padding;
+  
+  &.bgWhite {
+    background: $color-bg-card;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-card;
+    overflow: hidden;
+  }
+}
+
+.sectionTitle {
+  padding: $spacing-lg;
+  padding-bottom: $spacing-md;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  
+  .icon {
+    margin-right: $spacing-sm;
+    font-size: 32rpx;
+  }
+}
+
+.serviceGrid {
+  padding: 0 $spacing-lg $spacing-lg;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+}
+
+.serviceCard {
+  @include card-base;
+  padding: $spacing-md;
+  transition: all $transition-base;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  .icon {
+    font-size: 48rpx;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .name {
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .desc {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    line-height: 1.5;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .price {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    
+    &.free {
+      color: $color-success;
+    }
+  }
+}
+
+.infoSection {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.infoCard {
+  background: $color-bg-gray;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  .title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    margin-bottom: $spacing-xs;
+    display: flex;
+    align-items: center;
+    
+    .icon {
+      margin-right: $spacing-xs;
+      font-size: 28rpx;
+    }
+  }
+  
+  .text {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  z-index: 100;
+  
+  .total {
+    flex: 1;
+    
+    .label {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-bottom: 4rpx;
+    }
+    
+    .price {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+  }
+  
+  .contactBtn {
+    @include button-reset;
+    height: $button-height-lg;
+    padding: 0 $spacing-lg;
+    background: $color-primary-bg;
+    color: $color-primary;
+    font-size: $font-size-sm;
+    border-radius: $radius-button;
+    margin-right: $spacing-md;
+  }
+  
+  .submitBtn {
+    @include button-reset;
+    height: $button-height-lg;
+    padding: 0 $spacing-xl;
+    background: $gradient-primary;
+    color: $color-text-white;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    border-radius: $radius-button;
+    box-shadow: 0 4rpx 16rpx rgba(30, 136, 229, 0.3);
+    
+    &:active {
+      opacity: 0.9;
+    }
+  }
+}

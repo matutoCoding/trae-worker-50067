@@ -1,0 +1,193 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.statsBar {
+  display: flex;
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  box-shadow: $shadow-card;
+  
+  .statItem {
+    flex: 1;
+    text-align: center;
+    
+    .num {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      margin-bottom: 4rpx;
+    }
+    
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+}
+
+.section {
+  margin: $spacing-md $page-padding;
+  
+  &.bgWhite {
+    background: $color-bg-card;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-card;
+    overflow: hidden;
+  }
+}
+
+.sectionTitle {
+  padding: $spacing-lg;
+  padding-bottom: $spacing-md;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  
+  .icon {
+    margin-right: $spacing-sm;
+    font-size: 32rpx;
+  }
+}
+
+.vesselList {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.vesselCard {
+  @include card-base;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  &.selected {
+    border-color: $color-primary;
+    background: $color-primary-bg;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+  }
+  
+  .name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+  
+  .body {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-sm;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-border-light;
+  }
+  
+  .infoItem {
+    display: flex;
+    align-items: center;
+    
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-right: $spacing-xs;
+    }
+    
+    .value {
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+    }
+  }
+  
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1rpx solid $color-border-light;
+  }
+  
+  .crew {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+  
+  .viewBtn {
+    @include button-reset;
+    padding: 0 $spacing-md;
+    height: $button-height-sm;
+    background: $color-primary-bg;
+    color: $color-primary;
+    font-size: $font-size-xs;
+    border-radius: $radius-button;
+    
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}
+
+.scheduleSection {
+  padding: 0 $spacing-lg $spacing-lg;
+}
+
+.scheduleItem {
+  display: flex;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-border-light;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  .date {
+    width: 100rpx;
+    text-align: center;
+    
+    .day {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+    
+    .weekday {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+  
+  .info {
+    flex: 1;
+    margin-left: $spacing-md;
+    
+    .batch {
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      margin-bottom: 4rpx;
+    }
+    
+    .time {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+  
+  .status {
+    font-size: $font-size-xs;
+  }
+}

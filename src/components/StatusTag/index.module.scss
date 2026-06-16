@@ -1,0 +1,51 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  
+  &.sm {
+    padding: 4rpx 12rpx;
+    .text {
+      font-size: $font-size-xs;
+    }
+  }
+  
+  &.md {
+    padding: 8rpx 20rpx;
+    .text {
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+.text {
+  line-height: 1.4;
+}
+
+.primary {
+  background: $color-tag-blue-bg;
+  color: $color-tag-blue-text;
+}
+
+.success {
+  background: $color-tag-green-bg;
+  color: $color-tag-green-text;
+}
+
+.warning {
+  background: $color-tag-orange-bg;
+  color: $color-tag-orange-text;
+}
+
+.error {
+  background: $color-error-light;
+  color: $color-error;
+}
+
+.default {
+  background: $color-tag-gray-bg;
+  color: $color-tag-gray-text;
+}
