@@ -2,10 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Input, Textarea, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
-import { getRegistrationList } from '@/data/registration';
-import { submitFeedback, mockFeedbacks } from '@/data/subsidy';
+import { getRegistrations, getFeedbacks, addFeedback } from '@/store';
 import { Registration, Feedback } from '@/types';
-import { showToast, formatDate } from '@/utils';
+import { showToast, formatDate, generateId } from '@/utils';
 import classnames from 'classnames';
 
 const FeedbackPage: React.FC = () => {
@@ -16,6 +15,7 @@ const FeedbackPage: React.FC = () => {
   const [formData, setFormData] = useState({
     registrationId: '',
     deceasedName: '',
+    batchName: '',
     rating: 5,
     content: '',
     suggestion: ''
@@ -27,11 +27,30 @@ const FeedbackPage: React.FC = () => {
     loadData();
   }, []);
 
+  useEffect(() => {
+    if (activeTab === 'history') {
+      getFeedbacks().then(data => setFeedbacks(data));
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    const onShow = () => {
+      loadData();
+    };
+    Taro.eventCenter.on('onShow', onShow);
+    return () => {
+      Taro.eventCenter.off('onShow', onShow);
+    };
+  }, []);
+
   const loadData = async () => {
     try {
-      const regData = await getRegistrationList();
+      const [regData, fbData] = await Promise.all([
+        getRegistrations(),
+        getFeedbacks()
+      ]);
       setRegistrations(regData);
-      setFeedbacks(mockFeedbacks);
+      setFeedbacks(fbData);
     } catch (error) {
       console.error('[Feedback] 加载数据失败:', error);
     }
@@ -65,7 +84,8 @@ const FeedbackPage: React.FC = () => {
         setFormData(prev => ({
           ...prev,
           registrationId: selected.id,
-          deceasedName: selected.deceasedName
+          deceasedName: selected.deceasedName,
+          batchName: selected.batchName
         }));
       }
     });
@@ -83,12 +103,38 @@ const FeedbackPage: React.FC = () => {
     
     try {
       Taro.showLoading({ title: '提交中...', mask: true });
-      await submitFeedback(formData);
+      const now = new Date();
+      const createTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      
+      const newFeedback: Feedback = {
+        id: generateId(),
+        registrationId: formData.registrationId,
+        deceasedName: formData.deceasedName,
+        batchName: formData.batchName,
+        rating: formData.rating,
+        content: formData.content,
+        suggestion: formData.suggestion,
+        createTime
+      };
+      
+      await addFeedback(newFeedback);
       Taro.hideLoading();
       showToast('提交成功，感谢您的反馈', 'success');
-      console.log('[Feedback] 服务回访提交成功');
-      setActiveTab('history');
-      loadData();
+      console.log('[Feedback] 服务回访提交成功:', newFeedback.id);
+      
+      setTimeout(async () => {
+        const updatedList = await getFeedbacks();
+        setFeedbacks(updatedList);
+        setActiveTab('history');
+        setFormData({
+          registrationId: '',
+          deceasedName: '',
+          batchName: '',
+          rating: 5,
+          content: '',
+          suggestion: ''
+        });
+      }, 1000);
     } catch (error) {
       Taro.hideLoading();
       console.error('[Feedback] 提交失败:', error);
@@ -207,14 +253,26 @@ const FeedbackPage: React.FC = () => {
         feedbacks.map(fb => (
           <View key={fb.id} className={styles.feedbackItem}>
             <View className={styles.header}>
-              <View className={styles.stars}>
-                {renderStars(fb.rating, 'sm').map((s, i) => <Text key={i}>{s}</Text>)}
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: '30rpx', fontWeight: 600, color: '#1D2129', display: 'block' }}>
+                  {fb.deceasedName || '未命名'}
+                </Text>
+                {fb.batchName && (
+                  <Text style={{ fontSize: '24rpx', color: '#86909C', marginTop: '4rpx', display: 'block' }}>
+                    {fb.batchName}
+                  </Text>
+                )}
               </View>
-              <Text className={styles.date}>{formatDate(fb.createTime, 'YYYY-MM-DD')}</Text>
+              <View style={{ textAlign: 'right' }}>
+                <View className={styles.stars}>
+                  {renderStars(fb.rating, 'sm').map((s, i) => <Text key={i}>{s}</Text>)}
+                </View>
+                <Text className={styles.date}>{formatDate(fb.createTime, 'YYYY-MM-DD HH:mm')}</Text>
+              </View>
             </View>
             <Text className={styles.content}>{fb.content}</Text>
             {fb.suggestion && (
-              <Text className={styles.suggestion}>建议：{fb.suggestion}</Text>
+              <Text className={styles.suggestion}>💡 建议：{fb.suggestion}</Text>
             )}
           </View>
         ))

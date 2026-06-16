@@ -183,3 +183,148 @@
     color: $color-text-tertiary;
   }
 }
+
+.boardingBtn {
+  @include button-reset;
+  padding: 0 $spacing-lg;
+  height: $button-height-sm;
+  background: $color-secondary;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  border-radius: $radius-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  width: 90%;
+  max-width: 650rpx;
+  max-height: 80vh;
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg;
+  border-bottom: 1rpx solid $color-border-light;
+}
+
+.modalTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.modalClose {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalInfo {
+  padding: $spacing-md $spacing-lg;
+  background: $color-primary-bg;
+}
+
+.modalScroll {
+  flex: 1;
+  padding: $spacing-md $spacing-lg;
+}
+
+.boardingSection {
+  margin-bottom: $spacing-lg;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.boardingSectionTitle {
+  display: flex;
+  align-items: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  
+  .sectionIcon {
+    margin-right: $spacing-sm;
+  }
+}
+
+.boardingItem {
+  background: $color-bg-gray;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.passengerInfo {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+}
+
+.passengerName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-right: $spacing-sm;
+}
+
+.passengerRelation {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  background: $color-tag-blue-bg;
+  color: $color-tag-blue-text;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+}
+
+.passengerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.passengerId,
+.passengerPhone {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.modalFooter {
+  padding: $spacing-md $spacing-lg;
+  border-top: 1rpx solid $color-border-light;
+  text-align: center;
+}

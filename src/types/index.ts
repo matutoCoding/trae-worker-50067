@@ -73,6 +73,8 @@ export interface MemorialRecord {
   certificateNo: string;
   photoUrl: string;
   epitaph: string;
+  relation?: string;
+  applicantName?: string;
 }
 
 export interface ReceptionService {
@@ -103,6 +105,8 @@ export interface SubsidyApplication {
 export interface Feedback {
   id: string;
   registrationId: string;
+  deceasedName?: string;
+  batchName?: string;
   rating: number;
   content: string;
   suggestion: string;

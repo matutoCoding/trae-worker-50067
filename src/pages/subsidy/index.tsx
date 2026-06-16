@@ -3,10 +3,10 @@ import { View, Text, Input, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
 import StatusTag from '@/components/StatusTag';
-import { getSubsidyList, submitSubsidy } from '@/data/subsidy';
-import { getRegistrationList } from '@/data/registration';
+import { getRegistrations } from '@/store';
+import { getSubsidies, addSubsidy } from '@/store';
 import { SubsidyApplication, Registration } from '@/types';
-import { showToast, formatCurrency, formatDate } from '@/utils';
+import { showToast, formatCurrency, formatDate, generateId } from '@/utils';
 import classnames from 'classnames';
 
 const SubsidyPage: React.FC = () => {
@@ -29,11 +29,27 @@ const SubsidyPage: React.FC = () => {
     loadData();
   }, []);
 
+  useEffect(() => {
+    if (activeTab === 'records') {
+      getSubsidies().then(data => setSubsidies(data));
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    const onShow = () => {
+      loadData();
+    };
+    Taro.eventCenter.on('onShow', onShow);
+    return () => {
+      Taro.eventCenter.off('onShow', onShow);
+    };
+  }, []);
+
   const loadData = async () => {
     try {
       const [subData, regData] = await Promise.all([
-        getSubsidyList(),
-        getRegistrationList()
+        getSubsidies(),
+        getRegistrations()
       ]);
       setSubsidies(subData);
       setRegistrations(regData);
@@ -96,12 +112,44 @@ const SubsidyPage: React.FC = () => {
     
     try {
       Taro.showLoading({ title: '提交中...', mask: true });
-      await submitSubsidy(formData);
+      const now = new Date();
+      const createTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      
+      const newSubsidy: SubsidyApplication = {
+        id: generateId(),
+        applicantName: formData.applicantName,
+        applicantPhone: formData.applicantPhone,
+        idCard: formData.idCard,
+        bankName: formData.bankName,
+        bankAccount: formData.bankAccount,
+        deceasedName: formData.deceasedName,
+        relation: formData.relation,
+        registrationId: formData.registrationId,
+        status: 'pending',
+        amount: 2000,
+        createTime
+      };
+      
+      await addSubsidy(newSubsidy);
       Taro.hideLoading();
       showToast('提交成功', 'success');
-      console.log('[Subsidy] 补贴申请提交成功');
-      setActiveTab('records');
-      loadData();
+      console.log('[Subsidy] 补贴申请提交成功:', newSubsidy.id);
+      
+      setTimeout(async () => {
+        const updatedList = await getSubsidies();
+        setSubsidies(updatedList);
+        setActiveTab('records');
+        setFormData({
+          applicantName: '',
+          applicantPhone: '',
+          idCard: '',
+          bankName: '',
+          bankAccount: '',
+          deceasedName: '',
+          relation: '',
+          registrationId: ''
+        });
+      }, 1000);
     } catch (error) {
       Taro.hideLoading();
       console.error('[Subsidy] 提交失败:', error);

@@ -9,7 +9,8 @@ export default defineAppConfig({
     'pages/ceremony/index',
     'pages/reception/index',
     'pages/subsidy/index',
-    'pages/feedback/index'
+    'pages/feedback/index',
+    'pages/memorial-detail/index'
   ],
   window: {
     backgroundTextStyle: 'light',

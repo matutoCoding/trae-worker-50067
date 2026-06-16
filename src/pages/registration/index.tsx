@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Input, Image, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
-import { getUrnTypes, submitRegistration, getRegistrationList } from '@/data/registration';
+import { getUrnTypes } from '@/data/registration';
 import { getBatchList } from '@/data/schedule';
 import { UrnType, Batch, Registration } from '@/types';
-import { showToast, formatDate, formatCurrency, navigateTo } from '@/utils';
+import { showToast, formatDate, formatCurrency, generateId } from '@/utils';
+import { getRegistrations, addRegistration } from '@/store';
 import classnames from 'classnames';
 
 const RegistrationPage: React.FC = () => {
@@ -34,17 +35,33 @@ const RegistrationPage: React.FC = () => {
     loadData();
   }, []);
 
+  useEffect(() => {
+    if (selectedTab === 'list') {
+      getRegistrations().then(data => setRegistrations(data));
+    }
+  }, [selectedTab]);
+
+  useEffect(() => {
+    const onShow = () => {
+      loadData();
+    };
+    Taro.eventCenter.on('onShow', onShow);
+    return () => {
+      Taro.eventCenter.off('onShow', onShow);
+    };
+  }, []);
+
   const loadData = async () => {
     try {
       const [urnData, batchData, regData] = await Promise.all([
         getUrnTypes(),
         getBatchList('upcoming'),
-        getRegistrationList()
+        getRegistrations()
       ]);
       setUrnTypes(urnData);
       setBatches(batchData);
       setRegistrations(regData);
-      if (batchData.length > 0) {
+      if (batchData.length > 0 && !formData.batchId) {
         setFormData(prev => ({
           ...prev,
           batchId: batchData[0].id,
@@ -149,17 +166,52 @@ const RegistrationPage: React.FC = () => {
   const handleSubmit = async () => {
     try {
       Taro.showLoading({ title: '提交中...', mask: true });
-      const result = await submitRegistration({
-        ...formData,
+      const now = new Date();
+      const createTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      
+      const newRegistration: Registration = {
+        id: generateId(),
+        batchId: formData.batchId,
+        batchName: formData.batchName,
+        deceasedName: formData.deceasedName,
+        deceasedGender: formData.deceasedGender,
         deceasedAge: parseInt(formData.deceasedAge) || 0,
-        familyCount: parseInt(String(formData.familyCount)) || 1
-      });
+        relation: formData.relation,
+        applicantName: formData.applicantName,
+        applicantPhone: formData.applicantPhone,
+        applicantIdCard: formData.applicantIdCard,
+        address: formData.address,
+        urnType: formData.urnType,
+        familyCount: parseInt(String(formData.familyCount)) || 1,
+        status: 'pending',
+        createTime
+      };
+      
+      await addRegistration(newRegistration);
       Taro.hideLoading();
       showToast('报名成功', 'success');
-      console.log('[Registration] 报名成功:', result.id);
-      setTimeout(() => {
-        Taro.navigateBack();
-      }, 1500);
+      console.log('[Registration] 报名成功:', newRegistration.id);
+      
+      setTimeout(async () => {
+        const updatedList = await getRegistrations();
+        setRegistrations(updatedList);
+        setSelectedTab('list');
+        setStep(1);
+        setFormData({
+          deceasedName: '',
+          deceasedGender: '男',
+          deceasedAge: '',
+          relation: '',
+          batchId: batches.length > 0 ? batches[0].id : '',
+          batchName: batches.length > 0 ? batches[0].name : '',
+          applicantName: '',
+          applicantPhone: '',
+          applicantIdCard: '',
+          address: '',
+          urnType: 'urn001',
+          familyCount: 1
+        });
+      }, 1000);
     } catch (error) {
       Taro.hideLoading();
       console.error('[Registration] 提交失败:', error);
@@ -169,45 +221,68 @@ const RegistrationPage: React.FC = () => {
 
   const renderMyRegistrations = () => (
     <View>
-      {registrations.map(reg => (
-        <View key={reg.id} className={styles.formSection}>
-          <View className={styles.sectionTitle}>
-            <Text className={styles.icon}>📋</Text>
-            {reg.deceasedName}
-          </View>
-          <View className={styles.formItem}>
-            <Text className={styles.label}>报名批次</Text>
-            <View className={styles.inputWrap}>
-              <Text>{reg.batchName}</Text>
+      {registrations.length > 0 ? (
+        registrations.map(reg => (
+          <View key={reg.id} className={styles.formSection}>
+            <View className={styles.sectionTitle}>
+              <Text className={styles.icon}>�️</Text>
+              逝者：{reg.deceasedName}
+            </View>
+            <View className={styles.formItem}>
+              <Text className={styles.label}>报名批次</Text>
+              <View className={styles.inputWrap}>
+                <Text>{reg.batchName}</Text>
+              </View>
+            </View>
+            <View className={styles.formItem}>
+              <Text className={styles.label}>申请人</Text>
+              <View className={styles.inputWrap}>
+                <Text>{reg.applicantName}（{reg.relation}）</Text>
+              </View>
+            </View>
+            <View className={styles.formItem}>
+              <Text className={styles.label}>联系电话</Text>
+              <View className={styles.inputWrap}>
+                <Text>{reg.applicantPhone}</Text>
+              </View>
+            </View>
+            <View className={styles.formItem}>
+              <Text className={styles.label}>家属人数</Text>
+              <View className={styles.inputWrap}>
+                <Text>{reg.familyCount} 人</Text>
+              </View>
+            </View>
+            <View className={styles.formItem}>
+              <Text className={styles.label}>报名状态</Text>
+              <View className={styles.inputWrap}>
+                <Text style={{ 
+                  color: reg.status === 'approved' ? '#00B42A' : 
+                         reg.status === 'rejected' ? '#F53F3F' : 
+                         reg.status === 'completed' ? '#1E88E5' : '#FF7D00',
+                  fontWeight: 600
+                }}>
+                  {reg.status === 'pending' ? '待审核' : 
+                   reg.status === 'approved' ? '已通过' : 
+                   reg.status === 'rejected' ? '已拒绝' : '已完成'}
+                </Text>
+              </View>
+            </View>
+            <View className={styles.formItem}>
+              <Text className={styles.label}>提交时间</Text>
+              <View className={styles.inputWrap}>
+                <Text style={{ fontSize: '24rpx', color: '#86909C' }}>{reg.createTime}</Text>
+              </View>
             </View>
           </View>
-          <View className={styles.formItem}>
-            <Text className={styles.label}>家属人数</Text>
-            <View className={styles.inputWrap}>
-              <Text>{reg.familyCount} 人</Text>
-            </View>
-          </View>
-          <View className={styles.formItem}>
-            <Text className={styles.label}>报名状态</Text>
-            <View className={styles.inputWrap}>
-              <Text style={{ 
-                color: reg.status === 'approved' ? '#00B42A' : 
-                       reg.status === 'rejected' ? '#F53F3F' : '#FF7D00' 
-              }}>
-                {reg.status === 'pending' ? '待审核' : 
-                 reg.status === 'approved' ? '已通过' : 
-                 reg.status === 'rejected' ? '已拒绝' : '已完成'}
-              </Text>
-            </View>
-          </View>
-          <View className={styles.formItem}>
-            <Text className={styles.label}>提交时间</Text>
-            <View className={styles.inputWrap}>
-              <Text style={{ fontSize: '24rpx', color: '#86909C' }}>{reg.createTime}</Text>
-            </View>
-          </View>
+        ))
+      ) : (
+        <View style={{ padding: '80rpx 0', textAlign: 'center' }}>
+          <Text style={{ fontSize: '48rpx' }}>📭</Text>
+          <Text style={{ fontSize: '28rpx', color: '#86909C', marginTop: '16rpx', display: 'block' }}>
+            暂无报名记录
+          </Text>
         </View>
-      ))}
+      )}
     </View>
   );
 

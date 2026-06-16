@@ -3,7 +3,8 @@ import { View, Text, Image, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
 import SectionTitle from '@/components/SectionTitle';
-import { getMemorialRecords, getAnniversaryCeremonies } from '@/data/memorial';
+import { getAnniversaryCeremonies } from '@/data/memorial';
+import { getMemorials } from '@/store';
 import { MemorialRecord, AnniversaryCeremony } from '@/types';
 import { navigateTo, formatDate } from '@/utils';
 
@@ -18,7 +19,7 @@ const MemorialPage: React.FC = () => {
   const loadData = async () => {
     try {
       const [recordData, ceremonyData] = await Promise.all([
-        getMemorialRecords(),
+        getMemorials(),
         getAnniversaryCeremonies()
       ]);
       setRecords(recordData);
@@ -41,6 +42,16 @@ const MemorialPage: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const handler = () => {
+      loadData();
+    };
+    Taro.eventCenter.on('onShow', handler);
+    return () => {
+      Taro.eventCenter.off('onShow', handler);
+    };
+  }, []);
+
   const quickServices = [
     { icon: '🏆', title: '电子证书', action: 'certificate' },
     { icon: '📍', title: '海葬坐标', action: 'coordinate' },
@@ -50,10 +61,12 @@ const MemorialPage: React.FC = () => {
   const handleQuickService = (action: string) => {
     switch (action) {
       case 'certificate':
-        Taro.showToast({ title: '电子纪念证书', icon: 'none' });
-        break;
       case 'coordinate':
-        Taro.showToast({ title: '海葬坐标记录', icon: 'none' });
+        if (records.length > 0) {
+          navigateTo(`/pages/memorial-detail/index?id=${records[0].id}`);
+        } else {
+          Taro.showToast({ title: '暂无纪念记录', icon: 'none' });
+        }
         break;
       case 'anniversary':
         break;
@@ -63,11 +76,7 @@ const MemorialPage: React.FC = () => {
   };
 
   const handleRecordClick = (id: string) => {
-    Taro.showModal({
-      title: '纪念详情',
-      content: '查看详细纪念信息功能开发中...',
-      showCancel: false
-    });
+    navigateTo(`/pages/memorial-detail/index?id=${id}`);
   };
 
   const handleJoinCeremony = (id: string) => {
